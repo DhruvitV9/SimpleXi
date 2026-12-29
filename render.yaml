@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: fno-dashboard
+    name: 45-minute
     runtime: node
     plan: free
     buildCommand: npm install
