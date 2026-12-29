@@ -1,1 +1,11 @@
-{"name":"fno-dashboard","version":"1.0.0","private":true,"engines":{"node":">=18"},"scripts":{"start":"node server.js"}}
+{
+  "name": "45-minute",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js"
+  }
+}

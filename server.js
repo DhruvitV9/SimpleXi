@@ -152,9 +152,9 @@ http.createServer(async (req, res) => {
   try {
     const u = new URL(req.url, 'http://x');
     if (u.pathname === '/healthz') return send(res, 200, 'ok', 'text/plain');
-    if (!authed(req)) { res.writeHead(401, { 'WWW-Authenticate': 'Basic realm="F&O dashboard"' }); return res.end(); }
+    if (!authed(req)) { res.writeHead(401, { 'WWW-Authenticate': 'Basic realm="45 Minute"' }); return res.end(); }
     if (u.pathname === '/api/snapshot') { try { return send(res, 200, await snapshot()); } catch (e) { return send(res, e.code || 502, { error: e.message }); } }
     if (u.pathname === '/') { res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); return res.end(fs.readFileSync(path.join(__dirname, 'public', 'index.html'))); }
     send(res, 404, 'Not found', 'text/plain');
   } catch (e) { send(res, 500, { error: e.message }); }
-}).listen(PORT, () => console.log('F&O dashboard on :' + PORT + (E.DASHBOARD_PASSWORD ? '' : ' (WARNING: no DASHBOARD_PASSWORD set, site is public)')));
+}).listen(PORT, () => console.log('45 Minute on :' + PORT + (E.DASHBOARD_PASSWORD ? '' : ' (WARNING: no DASHBOARD_PASSWORD set, site is public)')));
